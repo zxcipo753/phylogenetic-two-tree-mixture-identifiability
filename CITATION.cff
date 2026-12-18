@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and identify the verification bundle used."
+type: software
+title: "Sharp generic identifiability thresholds for two-tree mixtures and obstructions on phylogenetic networks: verification bundle"
+version: "v1.0.0"
+date-released: "2026-12-18"
+authors: &authors
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+    # affiliations: []
+  - given-names: Qian
+    family-names: Peng
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+    # affiliations: []
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: "qianpeng@student.unimelb.edu.au"
+preferred-citation:
+  type: unpublished
+  title: "Sharp generic identifiability thresholds for two-tree mixtures and obstructions on phylogenetic networks"
+  authors: *authors
+  year: 2026
+  version: "v1.0.0"
+  date-released: "2026-12-18"

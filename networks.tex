@@ -1,0 +1,449 @@
+\section{The network observation and general Markov closures}\label{sec:graphs}
+\subsection{Graph conventions}
+Start with a rooted binary acyclic digraph: the root has two children,
+tree vertices have one parent and two children, and hybrids have two
+parents and one child. At each site each hybrid independently chooses
+one parent with fixed probabilities strictly between zero and one.
+Use the resulting tree, pruning unobserved parts. The same edge has
+the same channel whenever it occurs. This is not an independent mixture
+over displayed trees.
+
+Suppress the degree-two root, retain the two incoming arrows at each
+hybrid and forget ordinary directions. Compare the resulting
+\emph{semi-directed} graphs up to label-preserving isomorphism. The
+level of a network is the maximum cycle rank of a biconnected block.
+For both true and competing level-one networks we impose the following
+class $\Lnet$. There are at least three leaves. The graph \emph{after}
+root suppression is simple, with ordinary vertices and vertex-disjoint
+simple cycles of length at least three linked by bridges. Each cycle
+has one hybrid. At every cycle vertex the external branch, called a
+\emph{port}, contains a labeled leaf. Contract the cycles to obtain the
+\emph{blob tree}; a contracted cycle has one incident branch for each
+port. Write $H$ for the hybrid port. A cycle with one leaf per port
+is a sunlet.
+
+To suppress an ordinary root use the joint law of its children and
+reverse ordinary conditionals as needed. If one child is a hybrid,
+condition the root on its other child, whose law is independent of the
+switch. Compose that reverse conditional with the transition to the
+hybrid on the route using the root. This gives one effective incoming
+channel. These calculations apply on a dense open in GM and give
+closure constraints everywhere. Under stationary GTR detailed balance
+makes the calculation valid throughout the positive region, adding
+the two lengths.
+
+Simplicity before suppression would not suffice. The arcs
+$o\to u,o\to v,u\to v$ with root $o$, hybrid $v$ and a pendant subtree
+at each of $u,v$ leave parallel edges. Conditional on $u$ the two routes
+average to a single GM channel; conversely copy the root at $u$ and put
+the same channel on both routes in the closure. Thus the two-cycle and
+the collapsed tree have equal closures. With homogeneous GTR the two
+route lengths still enter only through a mixture of their transitions.
+Moving a small length from one flanking bridge to the other preserves
+every displayed path between leaves. There is no third port to detect
+this change.
+
+\subsection{Network comparisons}
+Single-cycle and triangle-free group-based results include
+\cite{GL,HS,Gross}. They do not imply numerical inversion with one
+unknown GTR generator. In particular, symmetry can make center moments
+zero. For other parameter restrictions see the Jukes--Cantor triangle
+results of Currie et al.~\cite{Currie} and the stochastic comparisons
+of Brits et al.~\cite{Brits}. The latter distinguish level-one images
+modulo triangle placement under group-based restrictions on spectra
+and switches. Stochastic image separation and
+Zariski noncontainment are different assertions.
+
+The closest general Markov comparison is the December 14, 2026 posting
+of Casanellas et al.~\cite{CFGHS}. Its Theorem 3.10 and Proposition 3.12
+give the triangle dimension and its distinction from the tripod.
+Corollary 3.14 concerns a local reparametrized inverse. Lemma* 6.9
+already states the four-sunlet distinction with probabilistic evidence.
+Relative to that posting we give a triangle \emph{placement} test, a
+deterministic proof of four-sunlet separation and the GM(4) comparison
+with the non-displayed quartet missing from Proposition 6.10; see also
+its Section 7.6. An independent preprint~\cite{ranknote} discusses
+positive-channel separation for related tree--network comparisons. We
+do not use those conclusions as premises.
+
+\begin{theorem}[GM topology]\label{thm:gm-network}
+In $\Lnet$ with arbitrary GM(4) channels and root law, different
+semi-directed topologies have unequal Zariski closures, including
+different hybrid locations on triangles. Distinct labeled four-sunlets
+are mutually noncontained, as are a four-sunlet and its non-displayed
+quartet. On the positive interior raw numerical parameters are not
+identifiable in the presence of a hybrid.
+\end{theorem}
+The global assertion is weak identification, not a global non-nesting
+theorem. A displayed tree lies in the network closure by deterministic
+choice, so an observation on a smaller model need not exclude a special
+point of a larger one.
+
+\subsection{Locating the hybrid of a triangle}
+Work on the cone, with total mass free. Before the two ordinary pendant
+matrices a triangle tensor has the form
+\begin{equation}\label{eq:triangle}
+ T_{ijh}=B_{ij}(U_{ih}+V_{jh}),\qquad \sum_h(U_{ih}+V_{jh})=1 .
+\end{equation}
+Here $B$ is the joint matrix of the two ordinary states. The two
+profiles include the respective switch probabilities and the channel
+below the hybrid. Subtract row $U_0$ from every row of $U$ and add it
+to every row of $V$. Now $U_0=0$, the other $U$ rows sum to zero and
+the $V$ rows to one. Conversely add half a fixed probability vector to
+all $U$ rows and subtract it from all $V$ rows, use equal switch weights
+and put identity below the hybrid. This realizes the chart algebraically;
+the stochastic positive domain is dense for polynomial identities.
+There are $16+7\cdot3+2\cdot12=61$ parameters, an upper bound on
+cone dimension.
+
+The cone closure is invariant under all $\GL(4)$ actions at either
+ordinary leaf: normalize the transformed pendant rows and absorb their
+row sums into the corresponding rows or columns of $B$. This argument
+on the dense renormalizable open extends by closure. To test the third
+leaf use identity ordinary pendants. The columns of \texttt{gm\_triangle}
+are the 16 entry scalings of $B$, the 21 free profile variations
+compensated in the last color, and the 12 off-diagonal elementary leaf
+actions on each ordinary index. Diagonal actions already come from $B$.
+Their rank is 61 modulo 8191. Append the 16 elementary actions on $H$;
+the rank becomes 63. The input arrays are 21 and 23. Treat the extra
+matrix as a variable near the identity: the enlarged image has dimension
+at least 63 by the differential, not merely a large tangent space at a
+possibly singular image point. It cannot stay inside the original cone.
+The unique leaf lacking invariance is therefore the hybrid leaf. The
+tripod cone has dimension at most 40, so it is distinguished as well.
+
+\subsection{A cubic test for four ports}\label{sec:cubic}
+Use cyclic order $H,I,M,J$ and root the ordinary path at $M$. Before
+ordinary pendant transformations the entries are
+\begin{equation}\label{eq:sunlet}
+ T_{imjh}=p_m A_{mi} B_{mj}(U_{ih}+V_{jh}).
+\end{equation}
+For an ordered candidate $(M,H)$ contract $M$ with a variable covector
+$w$ and $H$ with a fixed covector $t$. Expand the $3$-minors of the
+remaining $4\times4$ matrix in the 20 cubic monomials in $w$. Stack
+their coefficient rows for a finite list of $t$'s.
+
+\begin{lemma}\label{lem:cubic}
+For the correct ordered pair, this matrix has rank at most 16 on the
+closure. The bound persists on appending all products of coordinates
+of $w$ with the $2$-minors at $t=\one$.
+\end{lemma}
+\begin{proof}
+On the open of invertible ordinary pendants, four independent choices
+of $w$ select the four individual hidden states $m$. For each selector
+and every $t$ the matrix is a sum of two rank-one matrices by
+\eqref{eq:sunlet}. At $t=\one$ it has rank at most one by the profile
+row sums. All the indicated cubics therefore vanish at the four
+selectors. Their evaluation vectors are independent, as witnessed by
+cubes of the dual linear forms. This gives a four-dimensional kernel;
+the rank bound extends by polynomiality.
+\end{proof}
+
+For the converse bounds, \texttt{gm\_sunlet} uses equal central and
+inheritance weights up to overall scale, with four row-stochastic
+matrices from arrays 1000 through 1003. The eight covectors are arrays
+2000 through 2007. Expand a determinant by multilinearity, collecting
+each distinct permutation of a cubic word once. In tensor order
+$(I,M,J,H)$ the computed ranks are 16 at $(1,3)$ and 20 at \emph{all
+eleven} other ordered pairs. Each rank 20 gives a nonvanishing minor,
+whereas the upper bound in Lemma~\ref{lem:cubic} was symbolic. The pair
+determines the cycle up to reflection. Relabeling proves mutual
+noncontainment.
+
+On the non-displayed tree $IJ\mid MH$ specialize to
+\[
+ T_{imjh}=[i=j][m=h]B_{im},\qquad B=\Id+\one\one^{\mathsf T},
+\]
+up to scale. At $t=\one$ the contracted matrix is $\diag(Bw)$. Write
+$z=Bw$. The added rows span the 16 cubics involving at least two
+distinct $z$ variables, since the coordinates of $w$ span all linear
+forms. At $t=e_l$ a principal $3$-minor gives a nonzero multiple of
+$w_l^3$. Modulo the preceding 16 monomials their matrix is the entrywise
+cube of $B^{-1}=\Id-\one\one^{\mathsf T}/5$ up to row scalars. After
+multiplication by 125 it has diagonal 64 and off-diagonal $-1$, hence
+is invertible. This proves rank 20. The code also checks ranks 16 and
+20 using $12\cdot16+144$ rows on these two examples. Conversely the
+sunlet can specialize to a displayed tree of rank 16 across $IJ\mid MH$,
+which violates that tree split's bound of four.
+
+\subsection{Recovering the contracted tree and its cycles}
+\begin{lemma}[One leaf per port]\label{lem:ports}
+At a vertex of the blob tree retain one leaf in each of three or four
+selected branches and marginalize all other leaves. The closure of this
+GM marginal image is the corresponding small model: an ordinary tree
+at an ordinary vertex or when $H$ is omitted, and a sunlet in the
+induced cyclic order when $H$ is retained at a cycle.
+\end{lemma}
+\begin{proof}
+Cut at the incident bridges. Every downward piece with one representative
+induces one conditional channel, integrating its internal switches.
+At most one branch is on the root side. It supplies a joint law of
+its attachment and representative; on the nonzero-mass open condition
+in reverse to obtain the attachment law and a channel. The ordinary
+path now has a Markov law independent of the central switch. Suppress
+unused interior vertices by composition. When $H$ is omitted the two
+weights sum to one on this same path law. When $H$ is retained, condition
+each unobserved terminal portion of the path on its nearest retained
+ordinary vertex and compose it into that route's incoming profile. Only
+one such route is used at a site; the surviving ordinary transitions
+remain shared. This proves inclusion on a dense open, hence on taking
+closures.
+
+Conversely put one free channel on each retained disjoint segment,
+identities on surplus edges and deterministic switches outside the
+cycle. Each chosen representative can be reached through its port. The
+retained ordinary law can be rerooted generically, so a prescribed root
+side does not restrict it. This realizes a dense set of the small model
+in the marginal closure. The argument for an ordinary center is the
+same without a switch.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gm-network}]
+A bridge split has flattening rank at most four by conditioning and
+independence of switches on its two sides. Conversely color the leaves
+by a proposed non-bridge split and take each color's spanning subtree
+in the blob tree. Disjoint hulls would give a separating edge. If they
+share an edge, choose a leaf of each color on each side; the resulting
+bridge quartet crosses the proposed split. If the hulls meet in a single
+vertex no incident branch is mixed, and at least two branches of each
+color meet there. This vertex represents a cycle. Choose two branches
+of each color including $H$. Its two switch resolutions differ, so at
+least one crosses the proposed split. In either case choose a deterministic
+display with that quartet. The wrong-split rank-16 witness of
+Section~\ref{sec:gm-inverse} applies, and marginalization cannot raise
+flattening rank. Thus precisely the bridges satisfy the rank-four bound
+identically. Orient the resulting clusters away from one leaf and join
+each to its least proper containing cluster, recovering the blob tree.
+
+Equality of full closures would imply equality after each marginal
+and closure. Apply Lemma~\ref{lem:ports}. At degree three the triangle
+action test distinguishes the ordinary vertex and all hybrid locations.
+At higher degree, four selected ports including $H$ give a sunlet, on
+which no quartet split identically has rank at most four: at least one
+resolution crosses each split. Omitting $H$ gives a tree. The cubic
+test identifies $H$ and the middle of every triple of ordinary ports,
+including at degree four where no four-port subset omits $H$. This
+betweenness relation orders the ordinary path up to reversal: choose
+an endpoint never in the middle and compare any two others relative to
+it. Hence the closure determines the semi-directed graph.
+
+Finally at any hybrid the effective row given the two parent states is
+$\alpha A_i+(1-\alpha)B_j$. For a probability vector $c$ and small
+$\delta$ replace the weighted rows by $\alpha A_i+\delta c$ and
+$(1-\alpha)B_j-\delta c$. Divide by the new weights $\alpha+\delta$
+and $1-\alpha-\delta$. Stochasticity and strict positivity persist, yet
+the conditional law is unchanged. This continuous ambiguity is not a
+hidden permutation; compare the local GM dimension loss in~\cite{Sull}.
+\end{proof}
+
+\section{Homogeneous reversible networks}\label{sec:gtr-network}
+\begin{theorem}\label{thm:gtr-network}
+On $\Lnet$ suppose one unknown stationary GTR generator is shared on
+all edges, with strictly positive lengths and no rate variation. For
+almost all parameters on each fixed graph the law determines the
+semi-directed graph, including triangle placements, the normalized
+generator, inheritance probabilities and lengths against every positive
+realization in $\Lnet$, modulo root suppression and the transfer of a
+common incoming length to the outgoing bridge at each hybrid.
+\end{theorem}
+
+\subsection{A rate calibration from pairs}
+The marginal is $\pi$. By detailed balance, conditional on a display the
+pair transition is $\exp(QD)$ for path length $D$. Hence its average
+has the ordered eigenlines of $Q$ with nonconstant eigenvalues
+$m_a=\E e^{-aD}$, $a=1,r,s$. Strict decrease forces a simple spectrum
+in every rival for generic data. Convexity gives
+\[
+ m_a\ge m_1^a,\qquad \frac{\log m_a}{\log m_1}\le a\quad(a=r,s),
+\]
+with equality for a deterministic distance. The sign reverses since
+$\log m_1<0$.
+
+Every realization has a deterministic pair. With $c$ cycles, remove
+both incoming edges of every hybrid. The result is a forest with $c+1$
+components by the cycle rank and the $2c$ deletions. The blob tree has
+$n=2+\sum_{v\text{ internal}}(\deg v-2)\ge c+2$ leaves. Two leaves in
+one forest component retain their whole path in every display. Thus the
+maximum over pairs of each observed log ratio equals the corresponding
+rate, in \emph{any} competitor. The eigenprojectors now give $Q$.
+
+\subsection{What an active triple records}
+Divide the 27 nonconstant triple moments by their $C_{abc}$ as in
+Section~\ref{sec:lift}. These divisors are nonzero generically and now
+fixed also for every rival. For a display, the quotient is
+\[
+ e^{-\rho_a L_1}e^{-\rho_b L_2}e^{-\rho_c L_3},
+\]
+where the arms run from the displayed triple median to the leaves.
+In the blob tree a triple has a unique median. A switch away from that
+median separates at most one of the three leaves from the other two,
+so can affect only that arm or none. The three external arm factors
+average independently to positive functions of the respective colors.
+An ordinary median, or a cycle median with no leaf at $H$, thus gives a
+rank-one quotient tensor.
+
+Call a triple \emph{active} if the median is a cycle and the triple
+uses $H$ and two distinct ordinary ports $i,j$. Give the ordinary path
+coordinates $[0,L]$, take $x_i<x_j$, and write $a,b$ for the incoming
+lengths at the left and right ends. In order $i,j,H$ the two sets of
+local arm lengths are
+\begin{equation}\label{eq:active}
+ (0,d,a+x_i),\qquad (d,0,b+L-x_j),\qquad d=x_j-x_i>0 .
+\end{equation}
+The two terms have identical external factors. Both ordinary pairs of
+vectors are independent because the ratios change with the decay rate.
+Contracting the third mode with a positive vector gives a matrix of rank
+two even if the third pair is proportional. Thus activity is observed
+exactly. Generically the third length difference is not $0,d,-d$;
+each exclusion is a proper affine equation. Then all three mode pairs
+are independent, a fact forced on every rival by the flattening ranks.
+
+Apply Lemma~\ref{lem:pencil} and normalize each mode vector to one at
+rate one. For each mode take the log of the first-to-second normalized
+ratio at $r$ and divide by $-(r-1)$. This gives the signed local length
+difference $\Delta$ (first choice minus second), since the external
+factors cancel. The three differences are known up to simultaneous sign.
+The unique opposite pair $-d,+d$ identifies the ordinary leaves, their
+distance and thus the hybrid-side leaf. For the ordering in
+\eqref{eq:active} the recovered scalar ratio is
+$\alpha e^{-\sum\Delta}/(1-\alpha)$, giving the left inheritance
+probability $\alpha$ once oriented.
+
+\subsection{Finding which triples belong together}
+\begin{lemma}[Forced matching]\label{lem:matching}
+For two active triples sharing a pair of leaves, join them if not all
+four triples on their union are active. If all four are active, join
+them exactly when their recovered $d$'s agree. For generic true lengths
+this rule forces equality of the two medians exactly for the joined
+pairs, in every realization of the data.
+\end{lemma}
+\begin{proof}
+The four-leaf restriction of the blob tree is a star or has two centers.
+At a star at most three triples are active, since a particular port $H$
+must occur. With two centers each is median of two triples differing
+only in the representative of the far branch. They have identical
+activity and, when active, identical $d$. Thus different active centers
+force all four triples to be active. Conversely four active triples
+require two centers. Their two path distances use disjoint nonempty
+ordinary edge sets, hence are generically distinct. The observed
+multiplicities are then two and two. Even a rival with exceptional
+parameters must pair equal distances at each center, so the matching
+is forced.
+\end{proof}
+
+\begin{example}[Two centers]\label{ex:centers}
+In Figure~\ref{fig:two} join a triangle's hybrid port to an ordinary
+port of another triangle. All four triples are active, even with equal
+inheritance probabilities. With ordinary path lengths 1 and 2 the
+distances for $ABC,ABD,ACD,BCD$ are $1,1,2,2$, respectively. Joining
+on overlap alone would merge the cycles. Equal ordinary lengths lie
+on one of the excluded hyperplanes.
+\end{example}
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(300,84)
+\put(8,72){\makebox(12,0){$A$}}
+\put(8,12){\makebox(12,0){$B$}}
+\put(280,72){\makebox(12,0){$C$}}
+\put(280,12){\makebox(12,0){$D$}}
+\put(24,72){\line(1,0){36}}\put(24,12){\line(1,0){36}}
+\put(60,12){\line(0,1){60}}\put(48,42){\makebox(0,0){$1$}}
+\put(60,72){\vector(2,-1){60}}\put(60,12){\vector(2,1){60}}
+\put(120,42){\line(1,0){60}}
+\put(180,42){\line(2,1){60}}\put(207,66){\makebox(0,0){$2$}}
+\put(180,42){\vector(2,-1){60}}\put(240,72){\vector(0,-1){60}}
+\put(240,72){\line(1,0){36}}\put(240,12){\line(1,0){36}}
+\end{picture}
+\caption{Two triangles sharing a bridge. Arrows point to the hybrids;
+the numbers are lengths on the ordinary paths.}\label{fig:two}
+\end{figure}
+
+At one cycle, replace the $H$ representative freely and move between
+unordered pairs of different ordinary ports by changing one member at a
+time. This graph of pairs is connected, also when there is only one pair.
+Representatives within ports can be replaced one at a time. Hence the
+connected components of the joining rule are exactly the cycles. The
+hybrid branch is the set of all leaves marked hybrid in a component.
+Among the remaining leaves two are in distinct ports precisely when
+they occur together in a triple of that component. This recovers the
+entire partition at each cycle.
+
+\subsection{Lengths, orientations and residual metric}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:gtr-network}]
+The ordinary distances place the path up to reflection by choosing a
+farthest pair as endpoints. Order terms using the signs on the ordinary
+ports in~\eqref{eq:active}. The third difference is
+$a-b+x_i+x_j-L$, giving $a-b$ and orienting the inheritance odds.
+Transfer $\min(a,b)$ from both incoming arcs to the unique outgoing
+bridge. Only one incoming arc is used per display, so the semigroup law
+leaves its transition unchanged. The resulting zero on the shorter arc
+is a representative of the quotient, not an additional admissible
+positive parameter.
+
+For each leaf pair start with $-\log m_1$ and subtract one contribution
+from every cycle separating the leaves into different ports. In the
+chosen representative this contribution is
+\[
+ \begin{cases}
+ |x_i-x_j|,&\text{ordinary ports }i,j,\\
+ -\log\big(\alpha e^{-a-x_i}+(1-\alpha)e^{-b-L+x_i}\big),
+       &\text{ports }H,i .
+ \end{cases}
+\]
+Independence makes the expectations multiply, hence these subtractions
+leave the positive bridge metric. Four-point comparisons recover the
+resolved quartets with ties of all three sums for stars. A nontrivial
+split is an edge exactly when every two-versus-two choice resolves
+accordingly: intersecting color hulls produce a crossing or a star as
+in the bridge argument. This reconstructs even the polytomies. Isolating
+quartets give internal lengths by half-differences and pendant triples
+give terminal lengths. The known partitions locate the contracted
+vertices uniquely and expand them into their cycles. Every step was
+forced up to the stated length and root conventions.
+\end{proof}
+
+\section{A limitation at exact level two}\label{sec:stacks}
+Here allow \emph{stacks}, with one hybrid the parent of another.
+Stack contraction and GM ambiguities are established phenomena;
+see Sullivant~\cite[Example 5.3 and Section 5]{Sull} and the discussion
+of Englander et al.~\cite{Englander}. In the December 8, 2026 revision
+of the latter, Theorems 3.1--3.2 retain the triangle qualifications and
+the triangle-free strongly tree-child scope at level two for
+Jukes--Cantor. The niceness conditions in~\cite{Ard} also matter:
+discarding an arc below a hybrid can create an unlabeled sink before
+pruning. Recent preprints discuss positive Kimura collisions and
+strongly tree-child restrictions~\cite{theta,high,sharp,bubbles}.
+We use none of those claims to infer ambiguity in another model.
+
+\begin{proposition}\label{prop:stack}
+For each $n\ge4$ there are two nonisomorphic labeled binary semi-directed
+networks of exact level two with the same positive image under GM(4),
+and also under homogeneous GTR.
+\end{proposition}
+\begin{proof}
+Subdivide the three pendant edges of a tripod by donors named for the
+adjacent leaves $A,B,C$. Root, for instance, between the center and the
+first donor. Add arcs from $A,B$ to a hybrid $u$, from $u,C$ to a
+hybrid $v$, and from $v$ to a fourth leaf $H$. Compare with grouping
+$A,C$ first. The center, donors and two hybrids form a biconnected
+block with six vertices and seven edges, hence cycle rank two. The
+labels distinguish the two parent sets of $u$.
+
+After summing switches the conditional distribution at $H$ given the
+donors uses three arbitrary positive weights $p_A,p_B,p_C$ summing to
+one. Choose $u$ at $v$ with probability $p_A+p_B$ and $A$ at $u$ with
+probability $p_A/(p_A+p_B)$. Regroup by the analogous conditional
+probabilities. In homogeneous GTR only the three donor-to-$H$ totals
+matter. Choose positive final and intermediate lengths sufficiently
+short, then assign the positive remainders to the donor arcs. For GM
+keep the three donor-to-$H$ products. Choose the new common suffix
+matrices invertible, strictly positive and sufficiently close to
+identity. Right division of each old positive product by its new suffix
+preserves row sums and stays strictly positive by continuity. This
+matches the conditional laws, hence the joint laws, in either direction.
+Graft identical extra pendant subtrees on both graphs for larger $n$.
+\end{proof}
+This compares two raw level-two graphs. It gives neither a collision
+between $\Lnet$ and a reduced level-two class nor a counterexample for
+stack-free graphs.

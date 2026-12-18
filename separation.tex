@@ -1,0 +1,297 @@
+\section{Separating two distributions}\label{sec:separate}
+The tangent space to a secant parametrization is constant along the
+mixing line. We show that it is stationary in \emph{only} that direction.
+A second parametrization would supply a second such line. A separate
+incidence argument is needed even if the two lines agree.
+
+This is a tangential contact argument. For irreducible projective
+varieties compare Casarotti and Mella~\cite[Definition 10 and Proposition
+14]{CM}; for stacked Hessians in tensor decomposition see Chiantini,
+Ottaviani and Vannieuwenhoven~\cite[Propositions 2.3--2.4]{COV}.
+Injectivity for one normal contraction is stronger than triviality of a
+common kernel. We use this stronger test to handle two possibly different
+charts, other competing loci, and real analytic maps.
+
+\subsection{Criterion}
+Let $V$ be finite dimensional with a nonzero linear functional $M$.
+All endpoint maps take values in $M=1$. Fix two independent charts
+$x(a),y(b)$ of the same dimension $d\ge 1$; they may be copies of one
+map. Let the allowed family contain them and have chart dimensions at
+most $d$. Use either of the following settings:
+\begin{enumerate}
+\item finitely many rational maps on nonempty Zariski opens of affine
+spaces over an algebraically closed field of characteristic zero;
+\item at most countably many real analytic maps on connected Euclidean
+open sets, with the test imposed on each true chart pair in question.
+\end{enumerate}
+Set $F(a,b,w)=w x(a)+(1-w)y(b)$ and take $w(1-w)\ne0$, restricting
+to an open interval of positive proportions for the statistical model.
+Use the cone tangent matrix and a directional Hessian block
+\[
+ J=[x\mid D x\mid y\mid D y],\qquad T=\col J,\qquad
+ H_x(u)_{\cdot j}=\sum_i u_i\,\partial_i\partial_j x,
+\]
+and similarly $H_y(v)$. The second derivatives are taken in the
+respective endpoint coordinates.
+
+\begin{theorem}[Stationary tangent criterion]\label{thm:contact}
+Suppose that at one common pair of parameters, for some $u,v$,
+\begin{equation}\label{eq:ranks}
+ \rank J=2d+2,\qquad
+ \rank[J\mid H_x(u)]=\rank[J\mid H_y(v)]=3d+2 .
+\end{equation}
+Then a generic true mixture determines its two endpoint \emph{points}
+and weights up to interchange, against all pairs from the allowed
+family. In the rational setting competing points may even be in the
+Zariski closures of the individual images. In the analytic setting the
+exceptional set is null in the true source, not in the ambient tensor
+space.
+\end{theorem}
+
+\begin{proof}
+Fix the directions and witnessing minors. The rank conditions hold on a
+nonempty Zariski open or off a null set, respectively. For the latter
+fact, each zero of a nonidentically zero analytic function on a connected
+open set has finite order. It belongs to a regular hypersurface of a
+derivative of one order less. There are countably many derivatives and
+countably many local patches on their regular zero sets.
+
+\emph{Stationary directions.}
+At a pair satisfying~\eqref{eq:ranks}, $D F$ has rank $N=2d+1$ for
+every $w\ne 0,1$, since its columns are $w D x,(1-w)D y,x-y$.
+The span of the point and its affine tangent is $T$, independent of
+$w$. If $T$ is stationary to first order, the derivative of every
+spanning column is zero modulo $T$: use an invertible row minor to
+express the moving space as a graph. Differentiating $D x\,u$ and
+$D y\,v$ gives
+\[
+ H_x(u)\,\dot a=0\pmod T,\qquad H_y(v)\,\dot b=0\pmod T .
+\]
+The two \emph{separate} augmentations give $\dot a=\dot b=0$. Thus the
+kernel of the derivative of the tangent-space map is exactly the weight
+line. Changing smooth local coordinates adds only tangent terms to
+second derivatives, so the test with transported directions is intrinsic.
+
+\emph{Incidence on the regular locus.}
+Restrict the true pair to the open set where $J$ has full column rank
+\emph{before} forming the incidence with an allowed single point:
+\begin{equation}\label{eq:incidence}
+ t x(a)+(1-t)y(b)=z,\qquad t\ne 0,1 .
+\end{equation}
+Allow every scalar $t$ in the field, not just the mixing interval.
+The left side is immersive throughout this locus. In the rational case
+its fibers there are zero dimensional (their tangent kernels are zero).
+The inverse image of any endpoint closure therefore has dimension at
+most $d$. Its projection to $(a,b)$ has closure of dimension at most
+$d<2d$. Taking the finite union excludes every third point generically.
+In the analytic case cover the regular locus in $(a,b,t)$ by countably
+many patches on which a selection of $N$ output coordinates has an
+analytic inverse. Compose the same coordinate projection of each single
+chart with that inverse and forget $t$. On compact subpatches this is
+locally Lipschitz from at most $d$ variables to $2d$ and has null image,
+as is seen by covering by small cubes. Countably many subpatches suffice.
+This proves the same exclusion. In particular $F$ cannot be a single
+endpoint, which also rules out a coincident pair or a zero weight.
+
+\emph{Dominating algebraic coincidences.}
+Form the coincidence variety with a competitor $w' x'+(1-w')y'$,
+using its two points in the chosen closures and a scalar as variables.
+Invert chart denominators. Only irreducible components dominant over the
+true source matter: there are finitely many others and their projections
+lie in proper closed subsets. Work in the function field of a dominant
+component. The true variables have transcendence degree $N$ and so do
+the coordinates of $F$, by the full differential rank in characteristic
+zero. The rival points and weight have at most $d+d+1=N$ degrees of
+freedom. Equality forces each point to have dimension $d$, the two
+points to be independent and $w'$ to be transcendental over both
+together. The whole field is algebraic and separable over either set of
+source coordinates, using transcendence bases of the rival points.
+
+Partial derivatives extend uniquely across these extensions by
+differentiation of minimal polynomials. By the chain rule, $F$ and its
+derivatives span the same $T$ in both systems of coordinates. In the
+rival system this space is spanned by the two points and their endpoint
+partials independently of $w'$. The derivation in $w'$ fixing both
+endpoint bases kills those columns: they lie in algebraic extensions of
+the endpoint fields alone. Hence it fixes $T$ to first order. The
+stationary-direction calculation forces it to kill $a,b$ and gives
+\begin{equation}\label{eq:direction}
+ x'-y'=(\partial w/\partial w')(x-y)\ne 0 .
+\end{equation}
+The lines coincide because they pass through the same point.
+Equation~\eqref{eq:incidence} excludes any further endpoint, and affine
+independence determines the weights. These identities hold on each
+dominant component, up to its choice of ordering. In particular no
+singular parametrization of a competing point was assumed invertible.
+
+\emph{Analytic coincidences.}
+Use the true regular inverse patches as above, now in $(a,b,w)$. A
+rival product chart including its weight has dimension at most $N$.
+Charts of smaller dimension have null image in the true coordinates.
+For an $N$-dimensional chart choose a nonzero minor of maximal rank.
+Its zero set is null and remains null under the locally Lipschitz maps
+into the true coordinates. On the maximal-rank open, rank less than $N$
+gives a lower-dimensional image by the constant-rank theorem. A constant
+chart has the same conclusion directly.
+
+It remains to compare two regular embedded analytic patches of dimension
+$N$. In a neighborhood of an intersection point write the second as a
+graph over selected output coordinates and pull its graph equations
+back to the first. On each connected open piece either one equation
+is nonidentically zero, giving only a null intersection, or all vanish
+identically. In the latter case shrink the patches: inclusion of manifolds
+of equal dimension is local equality by the inverse function theorem.
+These constructions admit countable covers. On coincident patches vary
+only the rival weight. The common tangent space is stationary along this
+motion, giving~\eqref{eq:direction} and the same line argument. This
+also handles exceptional rivals, rather than declaring their parameters
+generic at the outset.
+\end{proof}
+
+Positive dimension is necessary. For two different positive mass-one
+points $x,y$ adjoin the point chart $z=(x+y)/2$. All three ranks are two
+at $d=0$, but for $1/2<w<1$ the same mixture equals
+$(2w-1)x+2(1-w)z$. The incidence projection no longer loses dimension.
+
+\section{Quartet separation and single-tree inversion}\label{sec:quartets}
+We use exact lower bounds on ranks. The prime $p=8191$ is checked by
+trial division. A nonzero minor over $\mathbb F_p$ lifts to a nonzero
+characteristic-zero minor when all denominators are units. All the
+required ranks here meet the column upper bounds. The integer inputs
+are the fixed arrays \texttt{WITNESSES} in \texttt{verify.py}; array
+indices called seeds below are addresses, not random trials.
+
+\subsection{General Markov coordinates}
+Number leaves from zero. For $01\mid23$ use a mass-one joint matrix $B$
+of the two internal states and four row-stochastic pendants:
+\[
+ x_{ijkl}=\sum_{s,t} B_{st} A_{si} C_{sj} D_{tk} E_{tl} .
+\]
+The internal root law and transition are the row sums and the conditional
+rows of $B$ on the open where the sums are nonzero. Thus
+$d=15+4\cdot12=63$. Permuting leaves 1 and 2 on the second tree gives
+the only other pair type up to a common leaf permutation. For each type
+\texttt{gm\_quartet} uses parameter arrays 1 and 2, direction arrays
+11 and 12, filling the last entry in each stochastic block by subtraction
+from one. Each scalar calculation carries its value, gradient, directional
+derivative and directional derivative of the gradient. For example, the
+last block for a product $fg$ is
+\[
+ f H_g+g H_f+(D_u f)\nabla g+(D_u g)\nabla f,
+\]
+where $H$ here denotes the contracted scalar Hessian. In both cases the
+three ranks in 256 rows are $128,191,191$. Positivity of the witnesses
+is unnecessary since the positive chart contains a real open set.
+
+\subsection{Kimura Fourier coordinates}
+Identify the characters of $G$ with $G$ using a nondegenerate binary
+pairing. A leaf pattern of characters $(g_i)$ is a flow if
+$\sum_i g_i=0$. The Fourier coordinate is zero off the flows. On a flow
+it is the product of the edge Fourier factors at the sum of the colors
+on either side of each split. Indeed, write each leaf state as the
+uniform root plus the independent increments on its path. The root
+average enforces the flow rule and the increment averages give the
+factors. Trivial factors are one and the character transform is invertible.
+
+There are 64 flows on four leaves. Write $A$ for the matrix with rows
+$(1,m)$, where $m$ is the vector of 15 indicators for nontrivial colors
+on the five edges. In logarithmic edge coordinates the cone tangent
+row is its monomial times $(1,m)$, and the extra block is the monomial
+times $(m\cdot u)m$. Equivalently apply the commuting derivations
+$z_i\partial_{z_i}$ on the torus. These differ from ordinary coordinates
+only by invertible operations and tangent terms.
+
+For the two blocks choose heights $h_0,h_1$ of length 16 and give the
+variables, including the cone scales, valuations $2h_0-c e_0$ and
+$2h_1$. Here $e_0$ selects the scale. Substitute powers of a formal
+variable, divide each row by its smaller power and specialize at zero.
+If $A_0,A_1$ denote the two rows, the winner is block zero precisely
+when $2(A_0 h_0-A_1 h_1)<c$. The comparisons are strict. In each
+winning block \texttt{tropical\_k3p} checks the rank of
+$(1,m,(m\cdot u)m)$ on its 32 rows:
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Split masks & Height arrays & $c$ & Winners & Augmented ranks \\
+\midrule
+$3,3$ & $2,3$ & $13198$ & $32,32$ & $31,31$ \\
+$3,5$ & $4,5$ & $-18928$ & $32,32$ & $31,31$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The masks 3 and 5 encode $\{0,1\}$ and $\{0,2\}$; direction arrays are
+9000 and 9001. In particular the first 16 columns of each winning block
+are independent. Taking 31 columns on one side and 16 on the other
+gives a nonzero leading minor, separately in both orientations. The
+same holds for $16+16$. Nonzero cone scales merely rescale columns.
+Thus the required ranks are $32,47,47$ for $d=15$. This argument proves
+more than a dimension count.
+
+\subsection{From a component tensor to its parameters}\label{sec:gm-inverse}
+By Theorem~\ref{thm:contact} each quartet mixture now has unique
+weighted endpoint distributions. To identify each tree, flatten the
+tensor as a matrix along a proposed bipartition. Across an edge the
+rank is at most four by conditioning. For either wrong quartet split
+put identity matrices on the pendants and take all entries of the
+internal joint nonzero. The wrong flattening is diagonal up to ordering,
+of rank 16. This works also with uniform root and a convolution.
+Consequently the two wrong splits generically violate the edge bound.
+These tests are on the separated endpoints, not on their mixture.
+
+Generic leaf-pair matrices have rank four simultaneously, as witnessed
+by identity channels and a fully supported root. In any realization of
+these data, at an internal vertex choose two leaves in outgoing branches
+\emph{before} rerooting. Their joint is $A^{\mathsf T}\diag(\mu)B$
+with $\mu$ the vertex law and $A,B$ the path conditionals. Thus every
+hidden mass is nonzero, even over $\C$. A leaf root has its law observed.
+Now reversal is legitimate, and every edge occurs on a full-rank leaf
+path, forcing all its transitions to be invertible.
+
+At a trivalent vertex use one leaf in each direction. The slices of the
+triple are
+\[
+ S_k=A^{\mathsf T}\diag(\mu_i C_{ik})B,\qquad
+ S_k\Big(\sum_j S_j\Big)^{-1}
+ = A^{\mathsf T}\diag(C_{ik})(A^{\mathsf T})^{-1} .
+\]
+The rows of $C$ are distinct, so a linear combination has simple
+spectrum. Normalize the eigenvectors to sum one. Inverting the first
+factor and taking row sums determines $\mu,B$, while the slices give
+$C$. Fix this ordering once per vertex. For any other leaf use a known
+conditional in a different branch and its pair joint to solve for the
+missing conditional. For neighboring vertices choose a leaf beyond each
+on its own side. Inverting both known path factors in the leaf joint
+recovers the endpoint joint on their edge. This proves the GM inverse
+with exactly the stated hidden permutations and rerooting.
+
+For K3P, at a leaf-adjacent vertex the row for hidden zero must be some
+translate of the old zero row. The four distinct translates then force
+the entire row permutation to be that translation. Propagate along the
+tree, absorbing each known translation into its incident edges. Conversely
+all hidden translations cancel in the leaf law. A nonzero translation
+changes a character sign, so positivity of all Fourier eigenvalues rules
+it out starting at the boundary. The continuous-time three-rate edge
+model has an open set in this chamber by taking logarithms and applying
+the invertible character transform on generators.
+
+\subsection{The two degrees in the repeated case}\label{sec:degrees}
+On the mass-one open the ordered two-point map in APRS Proposition* 25
+has generic degree two: the two orderings of the same weighted pair.
+For the unrestricted complex edge map each of two hidden vertices on
+each of two trees has four translations, acting freely at generic
+parameters by the distinct pendant rows. Thus the ordered raw degree
+for a repeated quartet is $2\cdot4^4=512$, not the point degree. The
+normalized mixture dimensions are 31 in the 63-dimensional K3P flow
+space and 127 in the 255-dimensional GM space, one below the respective
+cone ranks.
+
+There is a concrete reason not to use the reported count of 128 in the
+posted K3P computation~\cite{APRSsupp} as an edge-map certificate.
+With $A,C,G,T=0,1,2,3$ and split $12\mid34$, the second monomial of
+$q_{AGTC}$ on line 57 is $b_{2,G}b_{3,T}a_{4,T}b_{S,G}$, whereas the
+flow rule requires $b_{2,G}b_{3,T}b_{4,C}b_{S,G}$. The coordinate occurs
+in the solver list on line 188. With nontrivial factors $1/4$ in the
+first component, $1/3$ in the second and equal weights, the posted
+coordinate minus the model coordinate is $-1/648$. This comparison
+concerns only the specified public file; it does not identify the input
+of any historical run or explain its count.

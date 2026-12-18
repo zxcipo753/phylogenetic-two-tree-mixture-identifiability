@@ -1,0 +1,27 @@
+{
+  "title": "Sharp generic identifiability thresholds for two-tree mixtures and obstructions on phylogenetic networks",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "v1.0.0",
+  "publication_date": "2026-12-18",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Manuscript and exact verification programs for generic identification of two independent tree components from a labeled four-state distribution. The sharp thresholds are four leaves for GM(4) and K3P, and three for independent GTR components with continuous gamma rates and invariant sites. The manuscript also treats a shared generator without rate variation, level-one network reconstruction, ambiguity between two raw level-two stacks, and minimal generator classes of a K3P network ideal.</p><p>Correspondence: Qian Peng, qianpeng@student.unimelb.edu.au.</p>",
+  "keywords": [
+    "algebraic statistics",
+    "phylogenetic mixtures",
+    "generic identifiability",
+    "rate variation",
+    "phylogenetic networks"
+  ]
+}

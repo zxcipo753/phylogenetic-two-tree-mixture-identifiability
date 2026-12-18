@@ -1,0 +1,34 @@
+Gamma scalar jet: value, gradient, DD, Dz, zD and zz passed (g_zz/g = -5/12 at D=1)
+GM quartet 0123/(0, 1, 2, 3): computed [J, J|H1, J|H2] ranks [128, 191, 191]
+GM quartet 0123/(0, 2, 1, 3): computed [J, J|H1, J|H2] ranks [128, 191, 191]
+Rejected d=0 despite ranks 2,2,2, duplicate GM, missing Hessian, and truncated tensor
+K3P 3/3, cutoff 13198: computed [31, 31]; deduced J,H1,H2 = 32,47,47
+K3P 3/5, cutoff -18928: computed [31, 31]; deduced J,H1,H2 = 32,47,47
+GM star tangent intersections: 35 quartets x 9 ordered pairs trivial
+K3P star tangent intersections: 35 quartets x 9 ordered pairs trivial
+GTR tripod gamma=False I=False: computed [J, J|H1, J|H2] ranks [24, 35, 35]
+Computed full J on all 35 triples: gamma=False I=False
+GTR tripod gamma=False I=True: computed [J, J|H1, J|H2] ranks [26, 38, 38]
+Computed full J on all 35 triples: gamma=False I=True
+GTR tripod gamma=True I=False: computed [J, J|H1, J|H2] ranks [26, 38, 38]
+Computed full J on all 35 triples: gamma=True I=False
+GTR tripod gamma=True I=True: computed [J, J|H1, J|H2] ranks [28, 41, 41]
+Computed full J on all 35 triples: gamma=True I=True
+Algebraic common-frame tripod: computed [J, J|H1, J|H2] ranks [32, 47, 47]
+n=4: 3 trees, 6 unordered pairs; deduced cone J ranks GM=128, K3P=32, GTR=28, +I or +Gamma=30, +Gamma+I=32
+n=5: 15 trees, 120 unordered pairs; deduced cone J ranks GM=176, K3P=44, GTR=32, +I or +Gamma=34, +Gamma+I=36
+n=6: 105 trees, 5565 unordered pairs; deduced cone J ranks GM=224, K3P=56, GTR=36, +I or +Gamma=38, +Gamma+I=40
+n=7: 945 trees, 446985 unordered pairs; deduced cone J ranks GM=272, K3P=68, GTR=40, +I or +Gamma=42, +Gamma+I=44
+Interior Gamma+I: both interval minors pass, ranks 28,41,41
+Shared GTR: rational pencil, all 27 moments, scale and both weighted triples passed
+GTR network: all ten nonconstant cubic moments nonzero
+GM triangle: tangent, enlarged by GL on hybrid leaf [61, 63]
+GM 4-sunlet: cubic ranks 16 at (middle,hybrid), 20 at all 11 alternatives
+GM extended cubics, computed sunlet / non-displayed tree: [16, 20]
+K3P 4-sunlet d=5: (monomials, kernel, lower, new) = (62, 17, 16, 1)
+K3P 4-sunlet d=6: (monomials, kernel, lower, new) = (171, 36, 35, 1)
+K3P 4-sunlet d=7: (monomials, kernel, lower, new) = (116, 8, 7, 1)
+K3P 4-sunlet d=8: (monomials, kernel, lower, new) = (368, 143, 142, 1)
+DEGREE9.json: all 164 terms, direct expansion, pairing 1 and 368 lower relations passed
+K3P 4-sunlet d=9: (monomials, kernel, lower, new) = (781, 86, 85, 1)
+All certificates passed.

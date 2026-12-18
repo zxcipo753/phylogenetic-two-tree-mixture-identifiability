@@ -1,0 +1,200 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdfauthor={Peiwei Wu and Qian Peng},
+  pdftitle={Sharp generic identifiability thresholds for two-tree mixtures and obstructions on phylogenetic networks}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Lnet}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\gam}{GTR+$\Gamma$}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\GL}{GL}
+\numberwithin{equation}{section}
+\raggedbottom
+\title{Sharp generic identifiability thresholds for two-tree mixtures\\and obstructions on phylogenetic networks}
+\author{Peiwei Wu \and Qian Peng}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{Corresponding author: Qian Peng, \texttt{qianpeng@student.unimelb.edu.au}.}
+\endgroup
+\begin{abstract}
+How many labeled leaves determine the two component trees of a mixture,
+their numerical parameters and the mixing proportion? For four-state
+general Markov and Kimura three-parameter models the sharp generic
+threshold is four, even when the trees coincide. For independent
+stationary reversible generators it is three, including continuous gamma
+rate variation and invariant sites with component-specific parameters.
+We separate the two distributions by differentiating the tangent space
+of the mixture and excluding third points on the mixing line. Exact
+rank certificates apply to both quartet pair types and
+to the analytic tripod models. A separate inverse treats a shared
+generator without rate variation. On simple binary level-one networks
+we distinguish general Markov closures and recover homogeneous reversible
+parameters up to explicit length transfers. Two different level-two
+stacks, by contrast, have identical positive images. We also exhibit
+minimal generator classes through degree nine for the Kimura four-cycle.
+\end{abstract}
+
+\section{The observation and the thresholds}\label{sec:intro}
+The only observation is the joint law of the states at the leaves of a
+single site. In particular we do not observe a class label. If $T_1,T_2$
+are unrooted binary trees on the same $n$ labeled leaves, the tensor is
+\begin{equation}\label{eq:mix}
+ P=w P_{T_1}(\theta_1)+(1-w)P_{T_2}(\theta_2),\qquad 0<w<1 .
+\end{equation}
+The two trees need not share a split. They may even agree, in which case
+identifying the topology alone gives little information about the
+decomposition. We ask for a threshold valid for \emph{every} fixed pair,
+against competitors on \emph{any} pair in the same model.
+
+\subsection{Models and intrinsic symmetries}
+The four observed states have fixed labels. Internal vertices have degree
+three and there are no extra bivalent vertices. For $n=2$ we use one
+edge. A root on a tree is an existing vertex. Conditional on the parent
+state, transitions on different daughter edges are independent, given
+also any site rate. Matrices act on columns of functions and have row
+sums one.
+
+\begin{itemize}
+\item In GM(4) the root law and the edge matrices are arbitrary
+stochastic parameters. We identify rerootings by conditional probability
+and permutations of the states at hidden vertices. We do not introduce
+an arbitrary factorization of an edge at a new root.
+\item In K3P the root is uniform on $G=(\Z/2)^2$ and the channels are
+convolutions on $G$. We quotient by translations at hidden vertices.
+In the chamber of positive Fourier eigenvalues no translations remain.
+\item In the algebraic time-reversible model (ATR) we use the
+simultaneously diagonalizable chart of Allman and Rhodes~\cite{ATR}.
+Within one component the channels share a stationary law $\pi$ and an
+orthogonal frame for the $\pi$-weighted form. Each edge has three free
+nonconstant eigenvalues. The frame consists of lines: scalings and
+consistent reordering of the lines are immaterial.
+\item In GTR the root has stationary law $\pi$ and the generator $Q$
+has positive off-diagonals and satisfies detailed balance. A length
+$\ell>0$ gives $\exp(\ell Q)$. Fix one scale per generator, normally by
+setting the slowest nonzero decay to one. The option $+\Gamma$ multiplies
+\emph{all} lengths in a variable site by one mean-one gamma variate of
+shape $1/z$ and scale $z$, $z>0$. The option $+\mathrm I$ instead makes
+the site invariant with probability $q\in(0,1)$, copying a draw from
+the same $\pi$; otherwise use the variable-site law. An absent option
+sets the corresponding coordinate to zero, with $z=0$ denoting unit rate.
+\end{itemize}
+
+In the algebraic models, generic means outside a proper Zariski-closed
+subset of the true parameter chart, working in characteristic zero.
+We may complexify; stochastic interiors are Zariski dense. For continuous
+time it means Lebesgue almost everywhere in smooth physical coordinates.
+In either case only the \emph{true} parameters are generic. Each label
+in the following table denotes a separate comparison class.
+
+\begin{theorem}[Sharp thresholds]\label{thm:main}
+For each fixed tree pair, at every $n\ge n_0$ in the table, a generic
+tensor~\eqref{eq:mix} determines both labeled topologies, all numerical
+parameters and the proportion, modulo the intrinsic symmetries above
+and a simultaneous exchange of the components. The conclusion holds
+against all admissible parameters, including exceptional ones. At
+$n_0-1$ the generic fiber has positive dimension.
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Model & Shared between components & $n_0$ \\
+\midrule
+GM(4), K3P & Nothing & 4 \\
+ATR & Nothing & 3 \\
+GTR, GTR+I, \gam, \gam+I & Nothing & 3 \\
+GTR, no rate variation & One unknown $\pi,Q$ & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+In particular the two gamma shapes and invariant proportions in the
+third row are independent when present. There is no comparison across
+rows or options, no discretization of the gamma law and no assertion
+about estimation from a finite alignment. The last row is not a generic
+subcase of the preceding one.
+
+\subsection{What is already known}
+For two GM(4) classes on the same tree, generic topology recovery follows
+from Allman and Rhodes~\cite{ARtop}. Rhodes and Sullivant~\cite{RS}
+give numerical results for many more classes; their common-tree bound
+$m<4^{\lceil n/4\rceil-1}$ first permits $m=2$ at five leaves.
+Kagy and Sullivant~\cite[Definition 2.4 and Corollary 2.7]{KS} use a
+common vertex tripartition with second largest block of size at least
+$k$, $n\ge 2k+1$ and $m\le 2^k-k$. A quartet has $k\le 1$.
+Hollering and Sullivant~\cite[Theorem 4.7]{HS} already give the K3P
+\emph{topology} threshold of four.
+
+\paragraph{The repeated K3P quartet.}
+In Proposition* 25 of arXiv:0909.1854, Allman, Petrovi\'c, Rhodes and
+Sullivant (APRS)~\cite{APRS} stated on computational evidence that the
+map on \emph{component points} for the same quartet is generically
+two-to-one. We give an unconditional algebraic proof of that previously
+stated conclusion, prove numerical separation for \emph{different}
+quartets and allow all competing pairs in the same argument.
+APRS Proposition* 24 concerns different trees for Jukes--Cantor;
+Proposition 27 and Theorem 31 give rigorous results for repeated trees
+from five leaves. Section~\ref{sec:degrees} distinguishes their point map
+from the unquotiented edge map. Nothing in our proof requires a numerical
+fiber count.
+
+\paragraph{Separation before inversion.}
+For one tree, Rogers~\cite{Rogers} addressed consistency with rate
+variation. Allman, An\'e and Rhodes
+\cite[Theorem 1 and Appendix A]{AAR} proved single-tree gamma
+identifiability, including a stronger four-state result, and discussed
+the gap in the earlier argument. Chai and Housworth~\cite{CH} treated
+the invariant-plus-gamma case, in particular three distinct distances
+and two distinct nonzero eigenvalues, or two distances and three such
+eigenvalues. We give a self-contained generic inversion after separating
+two unknown distributions. Sharing a metric tree and exchangeabilities
+as in protein profile mixtures~\cite{YAR}, or fixing a common matrix in
+a large-tree regime~\cite{MR}, leads to different problems.
+
+We first prove a criterion for two independent parametrizations. We then
+verify it on quartets and tripods, give a direct inverse for a shared
+generator, and show how labeled marginals determine the whole trees.
+Displayed trees of a network are dependent. Sections~\ref{sec:graphs}--\ref{sec:stacks}
+therefore study the network observation directly. The appendices give
+additional rank checks and a separate calculation of minimal degrees in
+a network ideal.
+
+\input{separation}
+\input{reversible}
+\input{networks}
+\appendix
+\input{certificates}
+
+\section*{Data and computation}
+The accompanying \texttt{verify.py} contains all finite witnesses and
+uses only the Python standard library. It reconstructs the degree-nine
+polynomial and checks \texttt{DEGREE9.json} in full. No sequence data,
+external computer algebra output or randomized rank decisions are used.
+The calculations certify the indicated finite statements; the arguments
+that turn them into generic conclusions are given in the text.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper.
+An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\input{references}
+\end{document}

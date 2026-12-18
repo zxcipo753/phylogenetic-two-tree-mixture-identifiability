@@ -1,0 +1,213 @@
+\section{Additional finite rank checks}\label{sec:further}
+These checks are independent of the all-size argument in
+Section~\ref{sec:lift}. They compute restricted tangent intersections
+and deduce full cone ranks by injectivity, without forming the large
+two-tree matrices. The counts include repeated trees.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n$ & Trees & Pairs & GM & K3P & GTR & $+\mathrm I$ or $+\Gamma$ & $+\Gamma+\mathrm I$ \\
+\midrule
+4 & 3 & 6 & 128 & 32 & 28 & 30 & 32 \\
+5 & 15 & 120 & 176 & 44 & 32 & 34 & 36 \\
+6 & 105 & 5565 & 224 & 56 & 36 & 38 & 40 \\
+7 & 945 & 446985 & 272 & 68 & 40 & 42 & 44 \\
+\bottomrule
+\end{tabular}
+\end{center}
+With $E=2n-3$ the column maxima are $2(4+12E)$, $2(1+3E)$ and
+$2(9+E+k_0)$, respectively. Subtract one for the normalized ranks.
+
+Start at the tripod and insert the next labeled leaf by subdividing
+each edge, including that at leaf zero. Deleting the new leaf is the
+unique inverse. The routine \texttt{graft} uses clusters directed away
+from leaf zero. For each generated tree \texttt{check\_separation}
+checks that every edge is isolated on some quartet: its restricted
+bipartition has both parts nonempty and occurs for just that edge.
+It also checks full column rank of the leaf-pair path incidence matrix.
+
+Suppose two tangent velocities sum to zero. On each retained subset the
+two restrictions still sum to zero. At the following simultaneous
+specializations their restricted spaces intersect trivially; it remains
+to check that a single velocity with all restrictions zero is zero.
+
+\paragraph{GM.}
+Use a uniform root, identity internal transitions, identity first-tree
+pendants and invertible second-tree pendants from arrays 500 through
+506. Before pendant transport, the single-tree cone tangent has a
+coordinate basis: four constant patterns and twelve ordered two-color
+patterns across each edge. A row derivative creates a change across
+that edge minus a constant pattern, and the root and scale supply the
+constants. The supports are distinct. On all 35 quartets and nine
+ordered resolution pairs, deleting the first basis's 64 rows leaves
+rank 64 on the transported second basis. To read a single velocity,
+undo the pendant transformations, which commute with restriction on
+retained leaves because their rows sum to one. An isolating quartet
+reads off the twelve nonconstant coefficients for that edge; the
+constant coefficients are then visible as well.
+
+\paragraph{K3P.}
+Use identity internal factors and first pendants, and second pendant
+Fourier entries from arrays 600 through 606. The two restricted log
+tangent matrices together have rank 32 in the same $35\cdot9$ cases.
+On a single tree the three edge derivatives inject into the preceding
+GM basis: the character transform gives independent changes of the
+three nonidentity increment probabilities with the corresponding
+constant correction. Undoing the invertible pendant factors gives
+the same isolation argument.
+
+\paragraph{Independent GTR.}
+Set internal lengths to zero and use pendant multiples of $h$ given by
+$(2,5,9,14,21,26,32)$ and $(7,3,8,19,23,29,39)$. Each restricted
+tripod is then independent of the original resolution. For all 35
+triples in each option class the two-component differential has full
+column rank by Section~\ref{sec:boundary}, applied to the product of
+the tested minors. Thus the scale, generator, options and restricted
+lengths all have zero velocity. Full path incidence rank forces every
+edge velocity to vanish. Continuity allows positive internal lengths.
+
+\paragraph{Shared-generator example.}
+The separate computation \texttt{shared\_tripod} begins after division
+by the nonzero moments. With rates $(10,11,12)/10$, arm vectors
+$10\log(2)$ times $(1,3,4)$ and $(3,2,1)$, and weights $2/5,3/5$,
+all 27 entries are rational. A two-slice determinant pencil gives the
+two third-mode ratios. Projecting the slices recovers the remaining
+factors. The check reconstructs all entries, the solution $t=10$ of
+\eqref{eq:mass} and the unordered weighted arms. The monotonicity
+argument, not this example, proves the general claim.
+
+\section{Minimal degrees in the K3P four-sunlet ideal}\label{sec:ideal}
+This appendix concerns the homogeneous prime ideal of the cone. Remove
+the linear non-flow coordinates, but do not set the all-zero flow to one.
+Let $R$ be the polynomial ring in the 64 flow coordinates over $\Q$,
+$R_+$ its positive-degree ideal and $I$ the kernel of the network map.
+
+\begin{theorem}\label{thm:ideal}
+For each degree $d=5,6,7,8,9$ there is a multidegree $D$ of total
+degree $d$ with $\dim (I/R_+I)_D=1$. In particular no homogeneous
+generating set in degrees at most eight suffices. The same lower
+obstruction occurs for some level-one network at every $n\ge4$ and
+some exact level-two network at every $n\ge7$.
+\end{theorem}
+We do not assert generation in degree nine, a maximum degree, or a
+count over all grades. The tree ideal and the Klein-four tree complexity
+of four~\cite{SS,MV} concern a monomial map, not the switch sum below.
+The binary-state CFN quadrics and patch results~\cite{CHM,CGHMN} concern
+a different alphabet. For the four-state random-walk formulation see
+Frohn et al.~\cite[Theorem 3.8 and Corollary 3.10]{Frohn} on sunlet
+quadrics and their limits for distinguishing four-leaf networks.
+Cummings and Hollering~\cite[Section 3.2 and Table 1]{Imp} compute
+12 minimal quadrics and 64 minimal cubics for the same four-leaf K3P
+problem, through degree three. We use the multigraded approach, but no
+list of lower generators is required.
+
+\subsection{The homogeneous map}
+In cyclic order $H,I,M,J$ let $h+i+m+j=0$ in $G$. Write $x,y$ for
+the two internal ordinary-path edge blocks and $a,b,c$ for the ordinary
+pendants. Including cone scalar $\lambda$, the two choices give
+\begin{equation}\label{eq:ideal}
+ q_{himj}\longmapsto
+ \lambda a_i b_m c_j\big(u_h x_{i+h}y_j+v_h x_i y_{j+h}\big).
+\end{equation}
+The trivial edge factors are one and $u_0+v_0=1$. For nonzero $h$,
+$u_h,v_h$ include the weights and common hybrid pendant. They are
+algebraically free: choose both weights one half, identity pendant and
+vary the two incoming Fourier blocks. This is also the homogeneous
+closure in~\cite{Imp} up to cyclic relabeling. On the dense torus divide
+each edge block by its trivial factor. Extract the sum of the two route
+prefactors as a common scalar and normalize them to complementary
+weights. Conversely scaling a common pendant block supplies the scalar,
+and the preceding equal-weight construction realizes the free entries.
+
+Grade a monomial by the four histograms of leaf colors in order
+$0,1,2,3$. Distinct grades cannot cancel in~\eqref{eq:ideal}. The
+degree and ordinary pendant exponents recover the last three histograms;
+total powers of $u_h,v_h$ for each nonzero $h$ give the first, including
+its zero count by subtraction. In a fixed grade $D$ enumerate the full
+monomial fiber $B_D$. Remove the common scalar and pendant factors,
+the product of $x_i y_j$ over occurrences and one $v_h$ per nonzero
+$h$. The column for a monomial is now the expansion of the product
+of the following factors, with $z_h=u_h/v_h$:
+\[
+ \begin{cases}
+ 1,&h=0,\\
+ z_h x_{i+h}/x_i+y_{j+h}/y_j,&h\ne0 .
+ \end{cases}
+\]
+These divisions take place only in the target fraction field. Retaining
+formal $x_0,y_0$ does not change the kernel, since the exponent sum in
+each block is zero. Let $K_D$ be the rational column kernel; it equals
+$I_D$ and the ranks persist under characteristic-zero base change.
+
+\subsection{All lower multiples, not a selected list}
+For each flow variable $q$ compute the column kernel on the entire
+sublist divisible by $q$, extending by zero to the full fiber. The sum
+$L_D$ of these spaces is precisely $(R_+I)_D$. Indeed a relation on
+such a sublist has common factor $q$ and its image is zero in a domain
+where the image of $q$ is nonzero. Dividing leaves a relation one degree
+lower. Conversely all lower multiples in the grade are sums of such
+products by multihomogeneity. Thus the desired dimension is
+$\dim K_D-\dim L_D$.
+
+The table lists the histograms as four strings of counts. The column
+``Rows'' counts lower relations before taking their span.
+\begin{center}
+\begin{tabular}{@{}rccccrrrrr@{}}
+\toprule
+$d$ & $H$ & $I$ & $M$ & $J$ & $|B_D|$ & $\dim K_D$ & Rows & $\dim L_D$ & New \\
+\midrule
+5 & 2210 & 2111 & 1121 & 0311 & 62 & 17 & 27 & 16 & 1 \\
+6 & 2121 & 1131 & 2112 & 0411 & 171 & 36 & 117 & 35 & 1 \\
+7 & 3112 & 2302 & 3220 & 2014 & 116 & 8 & 22 & 7 & 1 \\
+8 & 4211 & 2321 & 1043 & 4022 & 368 & 143 & 741 & 142 & 1 \\
+9 & 3222 & 3303 & 4320 & 2025 & 781 & 86 & 368 & 85 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the calculation, \texttt{sunlet\_fiber} sorts the hybrid
+colors and exhausts possible left and right colors, with the middle
+forced by the flow rule. Retaining nondecreasing tuples visits each
+multiset once. The Laurent expansion in \texttt{sunlet\_column} packs
+signed exponents in base 32. Equal packed keys force each coordinate
+difference to vanish successively modulo 32 since its magnitude is at
+most $2d<32$. The routine \texttt{relations} uses integer pivot
+elimination with nonzero scalings and common gcd removal, tracking
+the same operations on representation vectors. Each dependent column
+gives a relation with a new last nonzero index; these form a basis.
+A second elimination measures the rank of the combined lower lists.
+No modular upper bound is used. At degree nine explicit enumeration
+of route choices with nonnegative exponent tuples also checks every
+full-kernel basis vector.
+
+\paragraph{A one-coordinate certificate.}
+In \texttt{DEGREE9.json} a key is a product of four-digit flows in
+$H,I,M,J$ order, with repetitions, and coefficients are rational strings.
+The 164-term polynomial $P$ has coefficient $-1$ on
+\[
+ m_* = q_{0303}^3 q_{1010} q_{1023} q_{2103} q_{2112} q_{3012} q_{3120} .
+\]
+The functional $-[m_*]$ takes value one on $P$ and zero on each of the
+368 lower relations. To obtain it, echelonize the lower rows with
+largest-index pivots, append full-kernel rows until one survives, and
+assign reduced pairings zero to the lower pivots and one to this new
+row. Set the free dual entries to zero and solve in increasing pivot
+order. Check the resulting functional on the original rows and the
+unreduced relation. The normal run compares the complete reconstructed
+polynomial and functional with the stored file, not just this coordinate.
+
+\paragraph{Persistence by retraction.}
+Replace a pendant leaf by a cherry, retaining its old edge as stem.
+Include the old ring by putting zero color on the new leaf.
+Marginalization composes two convolution channels, so this inclusion
+takes old relations into new relations. In reverse send a flow variable
+to the old one with the two cherry colors added. Specializing the new
+transitions to identity proves that the reverse map takes new relations
+to old ones. Both maps preserve degree and their composite on the old
+ring is the identity. A nonzero minimal class cannot become a sum of
+lower multiples, since the reverse map would give such a sum already
+in the old ring. The same maps work for a one-entry pendant K3P network:
+one retained descendant gives a mixture of convolutions, still a
+convolution, and identity edges copy the state to all descendants.
+Grafting the four-leaf construction of Proposition~\ref{prop:stack}
+in place of one leaf gives seven leaves and exact level two. Further
+cherries prove the size assertions of Theorem~\ref{thm:ideal}.
